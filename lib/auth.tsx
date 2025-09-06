@@ -73,9 +73,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return false
       }
 
-      // For development only - compare plain text passwords
+      // For development only - compare plain text passwords (case-insensitive)
       // In production, use proper password hashing and comparison
-      const isValidPassword = PASSWORDS[adminUser.email] === password
+      const isValidPassword = PASSWORDS[adminUser.email]?.toLowerCase() === password.toLowerCase()
 
       if (!isValidPassword) {
         toast.error("Invalid email or password")
