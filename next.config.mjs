@@ -13,31 +13,36 @@ const nextConfig = {
   output: 'export',
   distDir: 'out',
   trailingSlash: true,
-  // Disable server-side rendering (SSR) for all pages by default
-  // You can enable it on a per-page basis with `export const dynamic = 'force-static'`
+  
+  // For static exports
   experimental: {
-    serverActions: false,
+    // Enable server actions if needed
+    serverActions: {
+      bodySizeLimit: '2mb',
+    },
   },
-  // Add any environment variables that need to be available at build time
+  
+  // Environment variables
   env: {
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000',
   },
-  // Handle static export paths
-  exportPathMap: async function() {
-    return {
-      '/': { page: '/' },
-      '/sarees': { page: '/sarees' },
-      '/cart': { page: '/cart' },
-      '/admin/login': { page: '/admin/login' },
-      // Add other static paths as needed
-    }
-  },
-  // Handle 404 page
-  async rewrites() {
+  
+  // For static export with App Router
+  generateBuildId: async () => 'build',
+  
+  // Handle 404 page for static export
+  async redirects() {
     return [
       {
         source: '/:path*',
-        destination: '/404',
+        has: [
+          {
+            type: 'host',
+            value: 'vercel.app',
+          },
+        ],
+        destination: 'https://rrshop.vercel.app/:path*',
+        permanent: true,
       },
     ]
   },
